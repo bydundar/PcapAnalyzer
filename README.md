@@ -19,6 +19,7 @@ Bir `.pcap` dosyasını sürükleyip bıraktığınızda Pcap Analyzer paketleri
 - **Açık metin protokoller ve parolalar** — HTTP form, FTP, Telnet, SMTP/POP3/IMAP gibi şifresiz protokollerde geçen kullanıcı adı ve parolalar
 - **Yanal hareket ve kimlik** — SMB/NTLM, Kerberos (etype alanları dahil), LLMNR/NBNS/WPAD zehirleme izleri
 - **Veri çıkarma** — HTTP, FTP, SMB, e-posta eklerinden dosya çıkarma; ICMP gizli kanal ve DNS tüneli çözümü. Her şey bellekte çözülür, **siz kaydet demedikçe diske hiçbir şey yazılmaz**; riskli içerik `.bin` uzantısıyla ve uyarıyla kaydedilir, hiçbir dosya otomatik açılmaz veya çalıştırılmaz
+- **Dosya hash göstergeleri** — trafikten çıkarılan exe, dll, rar, zip, pdf, belge gibi dosyaların SHA256 / MD5 / SHA1 değerleri Göstergeler (IOC) sekmesinde dosya adı ve kaynak/hedef IP ile listelenir; VirusTotal'da tek tıkla açılır (yalnızca hash gider)
 - **Davranış analizi** — DNS/ICMP tünelleme, sızdırma, fan-out, beacon, yavaş tarama
 - **İlişki haritası** — bulguların cihazlar arası bağlantısını gösteren küre/ağ görünümü
 - **Göstergeler (IOC)**, konuşmalar, hedef/istemci özeti, yol (hop) ve performans/erişim tespitleri
@@ -83,6 +84,7 @@ Drop a `.pcap` onto the window and Pcap Analyzer dissects the packets, runs **10
 - **Cleartext protocols and passwords** — usernames and passwords in HTTP forms, FTP, Telnet, SMTP/POP3/IMAP
 - **Lateral movement and identity** — SMB/NTLM, Kerberos (including etype fields), LLMNR/NBNS/WPAD poisoning
 - **Data extraction** — recover files from HTTP, FTP, SMB and e-mail attachments; decode ICMP covert channels and DNS tunnels. Everything is decoded in memory and **nothing is written to disk until you click save**; risky content is saved as `.bin` with a warning, and nothing is ever opened or executed automatically
+- **File hash indicators** — SHA256 / MD5 / SHA1 of files carried in the traffic (exe, dll, rar, zip, pdf, documents…) are listed in the Indicators (IOC) tab with file name and source/destination IP; open them in VirusTotal with one click (only the hash is sent)
 - **Behavior analysis** — DNS/ICMP tunneling, exfiltration, fan-out, beaconing, slow scans
 - **Relationship map** of findings across hosts
 - **Indicators (IOC)**, conversations, client/server summary, path (hop) and performance/reachability findings
