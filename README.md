@@ -15,6 +15,7 @@ Bir `.pcap` dosyasını sürükleyip bıraktığınızda Pcap Analyzer paketleri
 ### Neleri gösteriyor?
 
 - **Web saldırı izleri** — SQL injection, XSS, dizin gezinme (path traversal), uzak dosya ekleme, komut enjeksiyonu, Log4j / Spring4Shell denemeleri, şüpheli User-Agent'lar (sqlmap vb.)
+- **Gizlenmiş / kodlanmış yükler (v1.1.0)** — URL ve çift URL kodlaması, HTML varlıkları, `<` kaçışları, SQL yorumları ve **Base64** ile saklanmış saldırı yükleri bellekte çözülerek aranır; POST gövdesi ve çerezler de taranır
 - **Açık metin protokoller ve parolalar** — HTTP form, FTP, Telnet, SMTP/POP3/IMAP gibi şifresiz protokollerde geçen kullanıcı adı ve parolalar
 - **Yanal hareket ve kimlik** — SMB/NTLM, Kerberos (etype alanları dahil), LLMNR/NBNS/WPAD zehirleme izleri
 - **Veri çıkarma** — HTTP, FTP, SMB, e-posta eklerinden dosya çıkarma; ICMP gizli kanal ve DNS tüneli çözümü. Her şey bellekte çözülür, **siz kaydet demedikçe diske hiçbir şey yazılmaz**; riskli içerik `.bin` uzantısıyla ve uyarıyla kaydedilir, hiçbir dosya otomatik açılmaz veya çalıştırılmaz
@@ -47,6 +48,10 @@ Bir `.pcap` dosyasını sürükleyip bıraktığınızda Pcap Analyzer paketleri
 
 ![Harita](screenshots/threat-map.png)
 
+**Base64 ile gizlenmiş saldırı yükleri (v1.1.0) — kodlama bellekte çözülür, GET parametresi, POST gövdesi ve çerez taranır**
+
+![Kodlanmış yükler](screenshots/encoded-payloads.png)
+
 ### İlkeler
 
 - **Tek `.exe`** — kurulum yok, yönetici hakkı gerekmez
@@ -74,6 +79,7 @@ Drop a `.pcap` onto the window and Pcap Analyzer dissects the packets, runs **10
 ### What it detects
 
 - **Web attack traces** — SQL injection, XSS, path traversal, remote file inclusion, command injection, Log4j / Spring4Shell attempts, suspicious User-Agents (sqlmap, etc.)
+- **Obfuscated / encoded payloads (v1.1.0)** — URL and double-URL encoding, HTML entities, `<` escapes, SQL comments and **Base64**-hidden attack payloads are decoded in memory and scanned; POST bodies and cookies are inspected too
 - **Cleartext protocols and passwords** — usernames and passwords in HTTP forms, FTP, Telnet, SMTP/POP3/IMAP
 - **Lateral movement and identity** — SMB/NTLM, Kerberos (including etype fields), LLMNR/NBNS/WPAD poisoning
 - **Data extraction** — recover files from HTTP, FTP, SMB and e-mail attachments; decode ICMP covert channels and DNS tunnels. Everything is decoded in memory and **nothing is written to disk until you click save**; risky content is saved as `.bin` with a warning, and nothing is ever opened or executed automatically
